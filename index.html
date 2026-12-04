@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Eduardo Couto — Tech Lead e Engenheiro de Software Sênior">
+<meta property="og:description" content="18 anos e mais de 20 projetos em produção: saúde pública, governo e ERP. Foco em IA aplicada, de visão computacional com CNN a LLMs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2314466e%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 fill=%27white%27 text-anchor=%27middle%27%3EEC%3C/text%3E%3C/svg%3E">
+<title>Eduardo Couto</title>
+<meta name="description" content="Eduardo Couto — Tech Lead e Engenheiro de Software Sênior. 18 anos em sistemas web, mobile e SaaS para saúde pública, governo e ERP; mais de 20 projetos; hoje com foco em IA aplicada, incluindo visão computacional com CNN e LLMs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: coluna editorial alinhada à esquerda; cada projeto é uma "ficha" com metadados em mono à esquerda e o caso à direita. */
+:root{
+  --bg:#f3f6f9; --surface:#ffffff; --ink:#0f1c2a; --muted:#536274; --line:#d5dee8;
+  --brand:#14466e; --brand-soft:#e3edf6; --signal:#b9770e; --signal-soft:#fbf1df;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+  --t-xs:.78rem; --t-sm:.9rem; --t-md:1.02rem; --t-lg:1.25rem; --t-xl:1.7rem; --t-2xl:clamp(2.2rem,5.2vw,3.6rem);
+  --radius:10px; --wrap:1080px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1520; --surface:#122030; --ink:#e7eef6; --muted:#9db0c4; --line:#22364b;
+  --brand:#7fb6e6; --brand-soft:#16304a; --signal:#f0b552; --signal-soft:#2c2412; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0c1520; --surface:#122030; --ink:#e7eef6; --muted:#9db0c4; --line:#22364b;
+  --brand:#7fb6e6; --brand-soft:#16304a; --signal:#f0b552; --signal-soft:#2c2412; color-scheme:dark }
+
+html[data-lang="en"] .pt, html:not([data-lang="en"]) .en{display:none !important}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg); color:var(--ink); font:400 var(--t-md)/1.6 var(--f-body); -webkit-font-smoothing:antialiased}
+a{color:var(--brand); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--signal); outline-offset:3px; border-radius:4px}
+.wrap{max-width:var(--wrap); margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+h2{font-size:var(--t-xl); font-weight:700}
+h3{font-size:var(--t-lg); font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+.label{font:500 var(--t-xs)/1.3 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* barra superior */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; align-items:center; gap:var(--s4); padding-block:var(--s3); flex-wrap:wrap}
+.top .mark{font:800 1.05rem/1 var(--f-display); color:var(--ink); text-decoration:none; margin-right:auto}
+.top nav{display:flex; gap:var(--s4); flex-wrap:wrap}
+.top nav a{font-size:var(--t-sm); color:var(--muted); text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.lang{display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.lang button{font:500 var(--t-xs)/1 var(--f-mono); padding:6px 10px; border:0; background:transparent; color:var(--muted); cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--brand); color:var(--bg)}
+.theme{display:inline-grid; place-items:center; width:30px; height:30px; padding:0; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--muted); cursor:pointer}
+.theme:hover{color:var(--ink)}
+.theme svg{width:16px; height:16px}
+.theme .i-sun{display:none}
+:root[data-theme="dark"] .theme .i-sun{display:block}
+:root[data-theme="dark"] .theme .i-moon{display:none}
+@media (max-width:640px){ .top nav{display:none} }
+
+/* abertura */
+.hero{padding-block:var(--s8) var(--s7)}
+.hero .kicker{margin-bottom:var(--s4)}
+.hero h1{font-size:var(--t-2xl); font-weight:800; line-height:1.02; max-width:16ch}
+.hero h1 span.role{display:block; color:var(--brand); font-weight:700}
+.hero .lede{margin-top:var(--s5); max-width:62ch; font-size:var(--t-lg); line-height:1.55; color:var(--muted)}
+.hero .lede strong{color:var(--ink); font-weight:600}
+.actions{display:flex; flex-wrap:wrap; gap:var(--s3); margin-top:var(--s6)}
+.btn{display:inline-flex; align-items:center; gap:var(--s2); font:600 var(--t-sm)/1 var(--f-body); padding:12px 16px; border-radius:8px; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:var(--surface)}
+.btn.primary{background:var(--brand); border-color:var(--brand); color:var(--bg)}
+.btn:hover{border-color:var(--brand)}
+.where{margin-top:var(--s4); font-size:var(--t-sm); color:var(--muted)}
+
+/* números */
+.figures{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.fig{padding:var(--s5) var(--s4) var(--s5) 0; display:grid; gap:var(--s2); align-content:start}
+.fig + .fig{padding-left:var(--s4); border-left:1px solid var(--line)}
+.fig b{font:800 clamp(1.35rem,2.2vw,1.9rem)/1.1 var(--f-display); color:var(--ink); font-variant-numeric:tabular-nums}
+.fig b .arrow{color:var(--signal)}
+.fig span{font-size:var(--t-sm); color:var(--muted); line-height:1.45}
+@media (max-width:900px){ .figures{grid-template-columns:repeat(2,minmax(0,1fr))} .fig:nth-child(odd){padding-left:0; border-left:0} .fig:nth-child(even){padding-left:var(--s4); border-left:1px solid var(--line)} .fig:nth-child(n+3){border-top:1px solid var(--line)} .fig:nth-child(5){grid-column:1 / -1} }
+@media (max-width:420px){ .figures{grid-template-columns:1fr} .fig, .fig + .fig, .fig:nth-child(even){padding-left:0; border-left:0} .fig + .fig{border-top:1px solid var(--line)} }
+
+/* seções */
+section{padding-block:var(--s8) 0}
+.sec-head{display:grid; gap:var(--s2); margin-bottom:var(--s6); max-width:66ch}
+.sec-head p{color:var(--muted)}
+
+/* fichas de projeto */
+.cases{display:grid; gap:var(--s5)}
+.case{display:grid; grid-template-columns:220px minmax(0,1fr); gap:var(--s6); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s6)}
+.case .meta{display:grid; gap:var(--s4); align-content:start; border-right:1px dashed var(--line); padding-right:var(--s5)}
+.case .meta dl{margin:0; display:grid; gap:var(--s3)}
+.case .meta dt{font:500 var(--t-xs)/1.2 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.case .meta dd{margin:2px 0 0; font:500 var(--t-sm)/1.4 var(--f-mono); color:var(--ink); font-variant-numeric:tabular-nums}
+.tag{display:inline-block; font:500 var(--t-xs)/1 var(--f-mono); padding:5px 8px; border-radius:999px; background:var(--brand-soft); color:var(--brand); width:fit-content}
+.tag.ai{background:var(--signal-soft); color:var(--signal)}
+.case .body{display:grid; gap:var(--s4); min-width:0}
+.case .body > p{max-width:68ch}
+.case .problem{color:var(--muted)}
+.case ul{margin:0; padding-left:1.1em; display:grid; gap:var(--s2); max-width:70ch}
+.case li::marker{color:var(--brand)}
+.result{border-left:3px solid var(--signal); padding:var(--s2) 0 var(--s2) var(--s4); font-weight:500}
+.stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:var(--s1)}
+.stack span{font:400 var(--t-xs)/1 var(--f-mono); padding:6px 8px; border:1px solid var(--line); border-radius:6px; color:var(--muted)}
+@media (max-width:760px){ .case{grid-template-columns:1fr; gap:var(--s4); padding:var(--s5)} .case .meta{border-right:0; padding-right:0; border-bottom:1px dashed var(--line); padding-bottom:var(--s4)} .case .meta dl{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))} }
+
+/* depoimentos */
+.quotes{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4)}
+.quote{margin:0; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:var(--s4) var(--s5); display:grid; gap:var(--s3); align-content:space-between}
+.quote blockquote{margin:0; font:500 var(--t-md)/1.5 var(--f-display); color:var(--ink)}
+.quote figcaption{font:400 var(--t-xs)/1.4 var(--f-mono); color:var(--muted)}
+@media (max-width:700px){ .quotes{grid-template-columns:1fr} }
+
+/* GPP: módulos */
+.parts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s3)}
+.part{border:1px solid var(--line); border-radius:8px; padding:var(--s3) var(--s4); display:grid; gap:4px; align-content:start; background:var(--bg)}
+.part b{font:700 var(--t-sm)/1.3 var(--f-display)}
+.part span{font-size:var(--t-xs); color:var(--muted); line-height:1.45}
+.part i{font:400 var(--t-xs)/1.2 var(--f-mono); font-style:normal; color:var(--brand)}
+@media (max-width:900px){ .parts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:420px){ .parts{grid-template-columns:1fr} }
+
+/* fluxo com IA */
+.flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:var(--s2); margin-bottom:var(--s5)}
+.step{flex:1 1 150px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:var(--s4); display:grid; gap:6px; align-content:start; position:relative}
+.step .n{font:500 var(--t-xs)/1 var(--f-mono); color:var(--signal)}
+.step b{font:700 var(--t-md)/1.2 var(--f-display)}
+.step span{font-size:var(--t-sm); color:var(--muted); line-height:1.45}
+.practices{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s5)}
+.practices div{display:grid; gap:var(--s2); align-content:start}
+.practices p{color:var(--muted); font-size:var(--t-sm)}
+@media (max-width:760px){ .practices{grid-template-columns:1fr} }
+
+/* carreira */
+.timeline{display:grid; gap:0; border-top:1px solid var(--line)}
+.job{display:grid; grid-template-columns:170px minmax(0,1fr); gap:var(--s5); padding-block:var(--s5); border-bottom:1px solid var(--line)}
+.job .when{font:500 var(--t-sm)/1.4 var(--f-mono); color:var(--muted); font-variant-numeric:tabular-nums}
+.job h3{font-size:var(--t-md)}
+.job h3 small{font:400 var(--t-sm)/1.4 var(--f-body); color:var(--muted); display:block; margin-top:2px}
+.job p{margin-top:var(--s2); color:var(--muted); max-width:72ch; font-size:var(--t-sm)}
+@media (max-width:600px){ .job{grid-template-columns:1fr; gap:var(--s2)} }
+
+/* clientes */
+.clients{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s4)}
+.client{border-top:2px solid var(--brand); padding-top:var(--s3); display:grid; gap:var(--s2); align-content:start}
+.client b{font:700 var(--t-md)/1.25 var(--f-display)}
+.client p{font-size:var(--t-sm); color:var(--muted)}
+.also{margin-top:var(--s5); font-size:var(--t-sm); color:var(--muted)}
+@media (max-width:760px){ .clients{grid-template-columns:1fr} }
+
+/* stack */
+.skills{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s2) var(--s6)}
+.skill{display:flex; justify-content:space-between; gap:var(--s4); padding-block:var(--s2); border-bottom:1px dotted var(--line); font-size:var(--t-sm)}
+.skill em{font:500 var(--t-xs)/1.6 var(--f-mono); font-style:normal; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+@media (max-width:640px){ .skills{grid-template-columns:1fr} }
+
+/* contato */
+.contact{margin-block:var(--s8) var(--s7); background:var(--brand); color:var(--bg); border-radius:var(--radius); padding:var(--s7) var(--s6); display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:var(--s6)}
+.contact h2{color:var(--bg); font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.contact p{opacity:.85; margin-top:var(--s3); max-width:46ch}
+.contact .lines{display:grid; gap:var(--s3); align-content:start}
+.contact .line{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s3); font:500 var(--t-sm)/1.4 var(--f-mono)}
+.contact .line .k{opacity:.7; min-width:76px}
+.contact .line .v{user-select:all; word-break:break-all}
+.contact a{color:var(--bg)}
+.copy{font:500 var(--t-xs)/1 var(--f-mono); padding:5px 8px; border-radius:6px; border:1px solid color-mix(in srgb, var(--bg) 45%, transparent); background:transparent; color:var(--bg); cursor:pointer}
+@media (max-width:760px){ .contact{grid-template-columns:1fr; padding:var(--s6) var(--s5)} }
+
+footer{padding-block:0 var(--s7); font-size:var(--t-xs); color:var(--muted)}
+footer .wrap{display:flex; flex-wrap:wrap; gap:var(--s3); justify-content:space-between}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero h1, .hero .lede, .actions{animation:rise .6s ease-out both}
+  .hero .lede{animation-delay:.08s} .actions{animation-delay:.16s}
+  @keyframes rise{from{transform:translateY(8px)} to{transform:none}}
+}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('ec-theme');}catch(e){}
+if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#inicio">Eduardo Couto</a>
+    <nav aria-label="Seções">
+      <a href="#projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+      <a href="#ia"><span class="pt">IA no dia a dia</span><span class="en">AI workflow</span></a>
+      <a href="#carreira"><span class="pt">Carreira</span><span class="en">Career</span></a>
+      <a href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-pt" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" id="btn-en" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="theme" id="btn-theme" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap">
+    <section class="hero" style="padding-top:var(--s8)">
+      <p class="label kicker"><span class="pt">Juiz de Fora – MG</span><span class="en">Juiz de Fora, Brazil</span></p>
+      <h1>Eduardo Couto <span class="role"><span class="pt">Tech Lead e Engenheiro de Software Sênior</span><span class="en">Tech Lead and Senior Software Engineer</span></span></h1>
+      <p class="lede pt">Em 18 anos e mais de 20 projetos em produção, construí sistemas que <strong>muita gente usa todo dia</strong>: atenção básica do SUS, assistência social em municípios, ERP para provedores de internet e sistemas da Secretaria da Fazenda. Hoje meu foco é <strong>IA aplicada</strong>, tanto no produto quanto no jeito de desenvolver: comecei em 2023 coordenando o <a href="#acea">ACEA</a>, projeto de visão computacional com CNN em imagens de drone contra a dengue, e desde 2025 uso LLMs em todos os projetos.</p>
+      <p class="lede en">Over 18 years and more than 20 projects in production, I have built systems <strong>people rely on every day</strong>: primary public healthcare, municipal social services, ERP for internet providers and tax-office systems. Today my focus is <strong>applied AI</strong>, both inside products and in how software gets built: I started in 2023 by coordinating <a href="#acea">ACEA</a>, a computer-vision project using CNNs on drone imagery against dengue, and since 2025 I have used LLMs on every project.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/eduardo-couto-45baa8a6" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="where pt">Aberto a vagas de Tech Lead, AI Engineer e Desenvolvedor Sênior, CLT ou PJ, remotas no Brasil ou no exterior.</p>
+      <p class="where en">Open to Tech Lead, AI Engineer and Senior Developer roles, remote, in Brazil or abroad.</p>
+    </section>
+
+    <div class="figures" aria-label="Resultados">
+      <div class="fig"><b>18+</b><span class="pt">anos de experiência, liderando equipes de até 12 pessoas</span><span class="en">years of experience, leading teams of up to 12</span></div>
+      <div class="fig"><b>20+</b><span class="pt">projetos entregues e em produção</span><span class="en">projects delivered and running in production</span></div>
+      <div class="fig"><b><span class="pt">3 meses</span><span class="en">3 months</span> <span class="arrow">→</span> 48 h</b><span class="pt">para os dados do SUS de Salvador chegarem ao Ministério da Saúde</span><span class="en">for Salvador's public-health records to reach the Ministry of Health</span></div>
+      <div class="fig"><b><span class="pt">2 meses</span><span class="en">2 months</span> <span class="arrow">→</span> <span class="pt">1 semana</span><span class="en">1 week</span></b><span class="pt">intervalo entre releases do ERP da MK Solutions</span><span class="en">between releases of the MK Solutions ERP</span></div>
+      <div class="fig"><b><span class="pt">1 mi+</span><span class="en">1M+</span></b><span class="pt">cadastros no sistema de atenção básica de Salvador</span><span class="en">registrations in Salvador's primary-care system</span></div>
+    </div>
+
+    <!-- PROJETOS -->
+    <section id="projetos">
+      <div class="sec-head">
+        <p class="label"><span class="pt">Projetos</span><span class="en">Projects</span></p>
+        <h2><span class="pt">O que construí e o que mudou depois</span><span class="en">What I built and what changed</span></h2>
+        <p class="pt">Os projetos principais, do mais recente para o mais antigo. Dados de clientes e telas internas ficam de fora por confidencialidade.</p>
+        <p class="en">My main projects, from the most recent to the oldest. Client data and internal screens are left out for confidentiality.</p>
+      </div>
+
+      <div class="cases">
+
+        <!-- SIS -->
+        <article class="case" id="sis">
+          <div class="meta">
+            <span class="tag"><span class="pt">Saúde pública</span><span class="en">Public health</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>01/2026 – 10/2026</dd></div>
+              <div><dt><span class="pt">Cliente</span><span class="en">Client</span></dt><dd>DataSys Consultoria</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Arquiteto e dev</span><span class="en">Architect, developer</span></dd></div>
+              <div><dt><span class="pt">Equipe</span><span class="en">Team</span></dt><dd><span class="pt">~3 pessoas</span><span class="en">~3 people</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3><span class="pt">SIS – Sistema Integrado em Saúde</span><span class="en">SIS – Integrated Health System</span></h3>
+            <p class="pt">Sistema de regulação de exames em saúde para municípios, feito para a DataSys Consultoria: um monorepo em <strong>TypeScript</strong> com backend em <strong>NestJS 11</strong> e frontend em <strong>React 19</strong>.</p>
+            <p class="en">A healthcare exam-scheduling system for municipalities, built for DataSys Consultoria: a <strong>TypeScript</strong> monorepo with a <strong>NestJS 11</strong> backend and a <strong>React 19</strong> frontend.</p>
+            <ul class="pt">
+              <li><strong>Multi-tenant</strong> com um banco PostgreSQL por município e um catálogo central da plataforma, via Prisma.</li>
+              <li>Autenticação JWT com guards globais e permissões por menu; jobs agendados que rodam em todos os municípios.</li>
+              <li>Lembretes aos pacientes pela <strong>API do WhatsApp</strong>, leitura do <strong>e-SUS PEC</strong> e exportação de faturamento <strong>SIGTAP/BPA</strong>.</li>
+              <li>Testes unitários e e2e com Jest; deploy com Nginx e SSL por scripts próprios.</li>
+            </ul>
+            <ul class="en">
+              <li><strong>Multi-tenant</strong>, one PostgreSQL database per municipality plus a central platform catalog, through Prisma.</li>
+              <li>JWT authentication with global guards and menu-based permissions; scheduled jobs that run across every municipality.</li>
+              <li>Patient reminders through the <strong>WhatsApp Cloud API</strong>, read-only <strong>e-SUS PEC</strong> integration and <strong>SIGTAP/BPA</strong> billing export.</li>
+              <li>Unit and e2e tests with Jest; deployed with Nginx and SSL through in-house scripts.</li>
+            </ul>
+            <div class="stack"><span>TypeScript</span><span>NestJS 11</span><span>Prisma 6</span><span>PostgreSQL</span><span>React 19</span><span>React Router 7</span><span>Vite</span><span>Tailwind CSS 4</span><span>Jest</span><span>WhatsApp Cloud API</span><span>Nginx</span></div>
+          </div>
+        </article>
+
+        <!-- COSIP -->
+        <article class="case" id="cosip">
+          <div class="meta">
+            <span class="tag"><span class="pt">Governo</span><span class="en">Government</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>04/2026 – 09/2026</dd></div>
+              <div><dt><span class="pt">Cliente</span><span class="en">Client</span></dt><dd>SEFAZ Salvador</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Líder técnico</span><span class="en">Tech lead</span></dd></div>
+              <div><dt><span class="pt">Equipe</span><span class="en">Team</span></dt><dd><span class="pt">~6 pessoas</span><span class="en">~6 people</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3>COSIP</h3>
+            <p class="pt">Criei o sistema do zero para a Secretaria da Fazenda de Salvador: backend em <strong>Laravel 13 / PHP 8.3 com Oracle</strong> e frontend em React.</p>
+            <p class="en">I built the system from scratch for Salvador's municipal tax office: a <strong>Laravel 13 / PHP 8.3 backend on Oracle</strong> and a React frontend.</p>
+            <ul class="pt">
+              <li>Processamento de remessas em lote com filas, agendador e auditoria.</li>
+              <li>Tabelas Oracle com particionamento mensal; painéis em React, MUI e Refine.</li>
+              <li>Testes automatizados com PHPUnit e Vitest.</li>
+            </ul>
+            <ul class="en">
+              <li>Batch file processing with queues, a scheduler and audit trails.</li>
+              <li>Oracle tables partitioned by month; dashboards in React, MUI and Refine.</li>
+              <li>Automated tests with PHPUnit and Vitest.</li>
+            </ul>
+            <p class="result pt">A SEFAZ conferiu mais de <strong>2 milhões de registros</strong> contra os cálculos do sistema, todos corretos, e homologou a aplicação.</p>
+            <p class="result en">The tax office cross-checked more than <strong>2 million records</strong> against the system's calculations, all correct, and signed off on the application.</p>
+            <div class="quotes">
+              <figure class="quote"><blockquote class="pt">“Acabei de fazer um batimento de mais de 2 milhões de registros, os cálculos estão perfeitos. Meus parabéns, ficou muito bom.”</blockquote><blockquote class="en">“I just cross-checked more than 2 million records and the calculations are perfect. Congratulations, it turned out great.”</blockquote><figcaption>Fred · <span class="pt">Auditor Fiscal, SEFAZ Salvador</span><span class="en">Tax Auditor, SEFAZ Salvador</span></figcaption></figure>
+              <figure class="quote"><blockquote class="pt">“Lidar com seu time é muito bom. Bom demais trabalhar assim.”</blockquote><blockquote class="en">“Working with your team is great. It's a pleasure to work like this.”</blockquote><figcaption>Dinaldo · <span class="pt">Auditor Fazendário, SEFAZ Salvador</span><span class="en">Treasury Auditor, SEFAZ Salvador</span></figcaption></figure>
+            </div>
+            <p class="also en" style="margin-top:0">Quotes translated from Portuguese.</p>
+            <div class="stack"><span>Laravel 13</span><span>PHP 8.3</span><span>Oracle</span><span>React</span><span>MUI</span><span>Refine</span><span>PHPUnit</span><span>Vitest</span></div>
+          </div>
+        </article>
+
+        <!-- SGAD -->
+        <article class="case" id="plataformas">
+          <div class="meta">
+            <span class="tag"><span class="pt">Governo</span><span class="en">Government</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>05/2026 · <span class="pt">2 meses</span><span class="en">2 months</span></dd></div>
+              <div><dt><span class="pt">Cliente</span><span class="en">Client</span></dt><dd>SEFAZ Salvador</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Arquiteto e dev</span><span class="en">Architect, developer</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3>SGAD</h3>
+            <p class="pt">Conjunto de APIs para que sistemas de terceiros controlem <strong>usuários, grupos e permissões de acesso</strong> da rede interna da Secretaria da Fazenda de Salvador.</p>
+            <p class="en">A set of APIs that let third-party systems manage <strong>users, groups and access permissions</strong> on the internal network of Salvador's municipal tax office.</p>
+            <ul class="pt">
+              <li><strong>API .NET 8:</strong> gestão de contas no Active Directory via LDAP, com JWT e API Key, auditoria, scripts PowerShell auditáveis, Swagger e testes.</li>
+            </ul>
+            <ul class="en">
+              <li><strong>.NET 8 API:</strong> Active Directory account management over LDAP, with JWT and API keys, auditing, auditable PowerShell scripts, Swagger and tests.</li>
+            </ul>
+            <div class="stack"><span>ASP.NET Core 8</span><span>LDAP</span><span>Active Directory</span><span>JWT</span><span>PowerShell</span><span>Swagger</span></div>
+          </div>
+        </article>
+
+        <!-- MEx Analytics IA -->
+        <article class="case" id="mex-analytics">
+          <div class="meta">
+            <span class="tag ai"><span class="pt">IA em produto</span><span class="en">AI product</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>03/2026 – 06/2026</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Criador do produto</span><span class="en">Product creator</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3>MexA – MEx Analytics IA</h3>
+            <p class="problem pt">Gestores de saúde precisam de números para decidir, mas cada relatório novo depende de alguém de TI escrever SQL.</p>
+            <p class="problem en">Health managers need numbers to make decisions, yet every new report depends on someone in IT writing SQL.</p>
+            <p class="pt">Um chat em que a pessoa pergunta em português e recebe a resposta em texto, tabela ou gráfico. Um agente SQL em LangChain gera consultas <strong>somente leitura</strong> no banco de cada cliente.</p>
+            <p class="en">A chat where people ask questions in plain Portuguese and get the answer as text, a table or a chart. A LangChain SQL agent writes <strong>read-only</strong> queries against each client's own database.</p>
+            <ul class="pt">
+              <li><strong>Camada de segurança:</strong> toda consulta é validada como leitura e tem limite de linhas antes de chegar ao banco.</li>
+              <li><strong>Camada semântica em YAML</strong> por cliente, que explica ao modelo o que cada tabela e coluna significa.</li>
+              <li>Multi-tenant, com escolha de modelo (OpenAI ou Gemini) por plano e controle de consumo de tokens.</li>
+              <li><strong>Assinaturas e pagamentos integrados ao PagSeguro</strong>, com o plano do cliente definindo modelo e limite de uso.</li>
+            </ul>
+            <ul class="en">
+              <li><strong>Safety layer:</strong> every query is validated as read-only and row-capped before it reaches the database.</li>
+              <li><strong>Per-client semantic layer in YAML</strong> that tells the model what each table and column means.</li>
+              <li>Multi-tenant, with model choice (OpenAI or Gemini) per plan and token usage tracking.</li>
+              <li><strong>Subscriptions and payments integrated with PagSeguro</strong>, with each client's plan setting the model and usage limits.</li>
+            </ul>
+            <p class="pt">Além dos bancos, o assistente responde com base nos <strong>documentos de cada cliente</strong>, usando RAG com embeddings.</p>
+            <p class="en">Beyond databases, the assistant answers from <strong>each client's own documents</strong>, using RAG with embeddings.</p>
+            <p class="problem pt">Um caso real: o cliente perguntava se podia cancelar sem multa. O sistema achava o contrato padrão, que tinha multa, mas não o aditivo daquele cliente, que isentava. A resposta saía errada.</p>
+            <p class="problem en">A real case: a customer asked whether they could cancel without a fee. The system found the standard contract, which had a fee, but missed that customer's amendment, which waived it. The answer came out wrong.</p>
+            <p class="result pt">Corrigi a recuperação: filtro por cliente e contrato, aditivos indexados com metadados, busca de documentos relacionados e prioridade para versões vigentes. Validei com perguntas que dependem de cláusulas em documentos diferentes.</p>
+            <p class="result en">I fixed retrieval: client and contract filters, amendments indexed with metadata, related-document lookup and priority for current versions. I validated it with questions that depend on clauses spread across documents.</p>
+            <div class="stack"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>RAG</span><span>Embeddings</span><span>PostgreSQL</span><span>Oracle</span><span>MySQL</span><span>SQL Server</span><span>PagSeguro</span><span>Next.js 14</span><span>TypeScript</span><span>Tailwind</span><span>pytest</span></div>
+          </div>
+        </article>
+
+        <!-- GPS -->
+        <article class="case" id="gps">
+          <div class="meta">
+            <span class="tag"><span class="pt">Gestão de projetos</span><span class="en">Project management</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>02/2025 – 01/2026</dd></div>
+              <div><dt><span class="pt">Cliente</span><span class="en">Client</span></dt><dd>SEFAZ Salvador</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Líder técnico</span><span class="en">Tech lead</span></dd></div>
+              <div><dt><span class="pt">Equipe</span><span class="en">Team</span></dt><dd><span class="pt">~5 pessoas</span><span class="en">~5 people</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3>GPS – Gestão de Projetos SEFAZ</h3>
+            <p class="pt">Liderei a equipe de um sistema de gestão de projetos que faz o que o MS Project faz e vai além: cobre também <strong>contratos, stakeholders</strong> e tudo o que gira em torno do projeto.</p>
+            <p class="en">I led the team behind a project management system that does what MS Project does and goes further, also covering <strong>contracts, stakeholders</strong> and everything around the project.</p>
+            <ul class="pt">
+              <li>Cronograma com <strong>gráfico de Gantt</strong>, controle de eventos e controle de documentos.</li>
+              <li>Notificações para stakeholders por <strong>WhatsApp (via Zapier)</strong> e webmail.</li>
+              <li><strong>Integração com IA</strong> que analisa documentos e preenche formulários automaticamente.</li>
+              <li>API RESTful em Java Spring Boot, rodando no Apache Tomcat.</li>
+            </ul>
+            <ul class="en">
+              <li>Scheduling with <strong>Gantt charts</strong>, event tracking and document control.</li>
+              <li>Stakeholder notifications over <strong>WhatsApp (via Zapier)</strong> and webmail.</li>
+              <li><strong>AI integration</strong> that analyzes documents and fills in forms automatically.</li>
+              <li>RESTful API in Java Spring Boot, running on Apache Tomcat.</li>
+            </ul>
+            <div class="stack"><span>Java</span><span>Spring Boot</span><span>REST</span><span>Apache Tomcat</span><span>JSP</span><span>JavaScript</span><span>Bootstrap 5</span><span>Zapier</span><span><span class="pt">IA</span><span class="en">AI</span></span></div>
+          </div>
+        </article>
+
+        <!-- Logsis -->
+        <article class="case" id="logsis">
+          <div class="meta">
+            <span class="tag">ERP</span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>2025</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Arquiteto e dev</span><span class="en">Architect, developer</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3><span class="pt">Logsis – ERP logístico e financeiro</span><span class="en">Logsis – Logistics and finance ERP</span></h3>
+            <p class="problem pt">Um ERP rodando em Java 8, Tomcat, SQL Server 2014 e uma interface em Bootstrap de 2016, difícil de manter e de vender para novos clientes.</p>
+            <p class="problem en">An ERP running on Java 8, Tomcat, SQL Server 2014 and a 2016 Bootstrap interface, hard to maintain and to sell to new clients.</p>
+            <p class="pt">Migrei o sistema inteiro para uma stack moderna: um monorepo em <strong>TypeScript</strong> com backend em <strong>NestJS</strong>, banco <strong>PostgreSQL</strong> e frontend em <strong>React 19</strong>, transformando-o num SaaS multi-cliente.</p>
+            <p class="en">I migrated the whole system to a modern stack: a <strong>TypeScript</strong> monorepo with a <strong>NestJS</strong> backend, <strong>PostgreSQL</strong> and a <strong>React 19</strong> frontend, turning it into a multi-client SaaS.</p>
+            <ul class="pt">
+              <li><strong>Multi-tenant:</strong> cada cliente é identificado pelo subdomínio, com um schema de cadastro dos clientes e outro com os dados de cada um, via Prisma.</li>
+              <li>Autenticação JWT com Passport e controle de acesso por papéis (RBAC), com auditoria completa.</li>
+              <li>Monorepo com npm workspaces e Turborepo; frontend com Vite, React Router e TanStack Query.</li>
+              <li>Deploy com Nginx e subdomínios wildcard, com scripts em PowerShell e Bash para iniciar, parar e atualizar.</li>
+            </ul>
+            <ul class="en">
+              <li><strong>Multi-tenant:</strong> each client is identified by subdomain, with one schema for the client registry and another for each client's data, through Prisma.</li>
+              <li>JWT authentication with Passport and role-based access control (RBAC), with a full audit trail.</li>
+              <li>Monorepo with npm workspaces and Turborepo; frontend with Vite, React Router and TanStack Query.</li>
+              <li>Deployed with Nginx and wildcard subdomains, with PowerShell and Bash scripts to start, stop and update.</li>
+            </ul>
+            <div class="stack"><span>TypeScript</span><span>NestJS</span><span>Prisma</span><span>PostgreSQL</span><span>React 19</span><span>Vite</span><span>TanStack Query</span><span>Turborepo</span><span>Nginx</span></div>
+          </div>
+        </article>
+
+        <!-- ACEA -->
+        <article class="case" id="acea">
+          <div class="meta">
+            <span class="tag ai"><span class="pt">IA · Saúde pública</span><span class="en">AI · Public health</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>2023 – 2024</dd></div>
+              <div><dt><span class="pt">Cliente</span><span class="en">Client</span></dt><dd>DataSys Consultoria</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Coordenador de projeto</span><span class="en">Project coordinator</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3><span class="pt">ACEA – IA e drones contra a dengue</span><span class="en">ACEA – AI and drones against dengue</span></h3>
+            <p class="problem pt">Agentes de endemias precisam achar, em áreas extensas, os lugares onde o mosquito <em>Aedes aegypti</em>, transmissor da dengue, pode se reproduzir.</p>
+            <p class="problem en">Disease-control agents need to find, across large areas, the places where the <em>Aedes aegypti</em> mosquito, which spreads dengue, can breed.</p>
+            <p class="pt">Agente de controle de vetores aéreo e remoto: um projeto de IA que mapeia áreas e possíveis criadouros do mosquito a partir de imagens de drone, usando <strong>redes neurais convolucionais (CNN)</strong> para reconhecer os pontos de risco.</p>
+            <p class="en">An aerial, remote vector-control agent: an AI project that maps areas and likely mosquito breeding sites from drone imagery, using <strong>convolutional neural networks (CNN)</strong> to recognize risk spots.</p>
+            <div class="stack"><span>CNN</span><span>Python</span><span><span class="pt">Visão computacional</span><span class="en">Computer vision</span></span><span>Node.js</span><span>React</span><span>Drones</span><span>Aedes aegypti</span></div>
+          </div>
+        </article>
+
+        <!-- GPP -->
+        <article class="case" id="gpp">
+          <div class="meta">
+            <span class="tag"><span class="pt">Gestão pública</span><span class="en">Public sector</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>11/2022 – 2025</dd></div>
+              <div><dt><span class="pt">Cliente</span><span class="en">Client</span></dt><dd>DataSys Consultoria</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Líder técnico e coordenador de projeto</span><span class="en">Tech lead and project coordinator</span></dd></div>
+              <div><dt><span class="pt">Equipe</span><span class="en">Team</span></dt><dd><span class="pt">~6 pessoas</span><span class="en">~6 people</span></dd></div>
+              <div><dt><span class="pt">Primeiro cliente</span><span class="en">First client</span></dt><dd>Marechal Deodoro – AL</dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3><span class="pt">GPP – Gestor de Políticas Públicas</span><span class="en">GPP – Public Policy Manager</span></h3>
+            <p class="problem pt">Nos municípios, os benefícios sociais eram controlados em papel e em planilhas soltas. Faltava saber quem já recebia o quê, e o agente que visita as famílias muitas vezes trabalha sem internet.</p>
+            <p class="problem en">Municipal social benefits were tracked on paper and scattered spreadsheets. Nobody could see who already received what, and field agents who visit families often work without internet.</p>
+            <p class="pt">Projetei e desenvolvi uma plataforma que junta todas as políticas do município num só lugar: cadastro de famílias e domicílios, visitas, prontuários, encaminhamentos entre secretarias, Cartão Cidadão e painéis com georreferenciamento. Os dados são cruzados com o <strong>CECAD</strong>, a base federal do Cadastro Único.</p>
+            <p class="en">I designed and built a platform that brings every municipal policy into one place: family and household records, visits, case files, referrals between departments, a Citizen Card and geo-referenced dashboards. Data is cross-checked against <strong>CECAD</strong>, Brazil's federal social registry.</p>
+            <div class="parts">
+              <div class="part"><b>GPP Web</b><span class="pt">Gestão, relatórios e painéis por município</span><span class="en">Management, reports and dashboards per city</span><i>React · Vite · MUI</i></div>
+              <div class="part"><b>GPP Digital</b><span class="pt">App do agente visitador, funciona offline</span><span class="en">Field agent app, works offline</span><i>React Native · SQLite</i></div>
+              <div class="part"><b>GPP Cidadão</b><span class="pt">App para o cidadão acompanhar benefícios</span><span class="en">Citizen app to follow benefits</span><i>React Native</i></div>
+              <div class="part"><b>ACE</b><span class="pt">App dos agentes de combate às endemias</span><span class="en">App for disease-control field agents</span><i>React Native</i></div>
+            </div>
+            <ul class="pt">
+              <li><strong>Multi-tenant</strong> com um banco por município e identidade visual de cada prefeitura.</li>
+              <li><strong>Offline-first:</strong> o app grava em SQLite no tablet e sincroniza quando a conexão volta.</li>
+              <li>Backend legado em Java migrado para <strong>Node.js/Express e TypeScript</strong> com o sistema em operação, sem parar o atendimento.</li>
+            </ul>
+            <ul class="en">
+              <li><strong>Multi-tenant</strong>, one database per municipality, with each city's own branding.</li>
+              <li><strong>Offline-first:</strong> the app stores data in SQLite on the tablet and syncs when the connection returns.</li>
+              <li>Legacy Java backend migrated to <strong>Node.js/Express and TypeScript</strong> while the system stayed live.</li>
+            </ul>
+            <p class="result pt">Piloto em Marechal Deodoro (AL), primeiro município a adotar o sistema, acompanhando mais de 20 mil pessoas por 2 anos.</p>
+            <p class="result en">Pilot in Marechal Deodoro (Alagoas), the first city to adopt it, following more than 20,000 people for 2 years.</p>
+            <div class="stack"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>React Native</span><span>SQLite</span><span>Redux Toolkit</span><span>Jest</span></div>
+          </div>
+        </article>
+
+        <!-- MK Solutions ERP -->
+        <article class="case" id="mk-erp">
+          <div class="meta">
+            <span class="tag">ERP</span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>04/2020 – 12/2023</dd></div>
+              <div><dt><span class="pt">Empresa</span><span class="en">Company</span></dt><dd>MK Solutions</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">Líder técnico</span><span class="en">Tech lead</span></dd></div>
+              <div><dt><span class="pt">Equipe</span><span class="en">Team</span></dt><dd><span class="pt">~10 pessoas</span><span class="en">~10 people</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3>MK ERP</h3>
+            <p class="problem pt">Um ERP completo, usado no dia a dia por provedores de internet, em que cada atualização era lenta e arriscada: uma release a cada 2 meses.</p>
+            <p class="problem en">A full ERP used daily by internet service providers, where every update was slow and risky: one release every 2 months.</p>
+            <p class="pt">Liderei a equipe técnica do maior e mais completo sistema em que trabalhei: um monolito Java que cobre <strong>financeiro, estoque, CRM, gestão de conexões via Radius</strong>, integração com operadoras de TV e telefonia, apps para o cliente e para o técnico de campo e portal do cliente.</p>
+            <p class="en">I led the technical team on the largest and most complete system I have worked on: a Java monolith covering <strong>billing and finance, inventory, CRM, connection management over Radius</strong>, TV and telephony carrier integration, customer and field-technician apps and a customer portal.</p>
+            <ul class="pt">
+              <li>Implantei <strong>Git Flow e atualização automática</strong> e montei um novo fluxo de desenvolvimento em três meses, com métodos ágeis e comitês de qualidade.</li>
+              <li>Desenhei a arquitetura de alta disponibilidade do ERP.</li>
+              <li>Reorganizei as escalas de cerca de 200 colaboradores do suporte, reduzindo custos.</li>
+              <li>Como desenvolvedor, corrigi 94% das inconsistências do banco nos módulos de estoque e ativos; fui promovido a líder em 6 meses.</li>
+            </ul>
+            <ul class="en">
+              <li>Introduced <strong>Git Flow and automatic updates</strong> and built a new development workflow in three months, with agile methods and quality committees.</li>
+              <li>Designed the ERP's high-availability architecture.</li>
+              <li>Reorganized the schedules of about 200 support staff, cutting costs.</li>
+              <li>As a developer, fixed 94% of database inconsistencies in the inventory and asset modules; promoted to lead within 6 months.</li>
+            </ul>
+            <p class="result pt">As releases passaram de uma a cada 2 meses para uma por semana, com menos chamados e menor custo de suporte.</p>
+            <p class="result en">Releases went from one every 2 months to one a week, with fewer support tickets and lower support costs.</p>
+            <div class="stack"><span>Java</span><span>TypeScript</span><span>Node.js</span><span>React</span><span>PostgreSQL</span><span>MongoDB</span><span>Docker</span><span>CI/CD</span><span>Git Flow</span><span>Linux</span></div>
+          </div>
+        </article>
+
+        <!-- Horizon SUS -->
+        <article class="case" id="sus-salvador">
+          <div class="meta">
+            <span class="tag"><span class="pt">Saúde pública</span><span class="en">Public health</span></span>
+            <dl>
+              <div><dt><span class="pt">Período</span><span class="en">Period</span></dt><dd>03/2015 – 03/2019</dd></div>
+              <div><dt><span class="pt">Empresa</span><span class="en">Company</span></dt><dd>Horizon</dd></div>
+              <div><dt><span class="pt">Papel</span><span class="en">Role</span></dt><dd><span class="pt">1º dev → coordenador e líder técnico</span><span class="en">1st dev → coordinator and tech lead</span></dd></div>
+              <div><dt><span class="pt">Equipe</span><span class="en">Team</span></dt><dd><span class="pt">~12 pessoas</span><span class="en">~12 people</span></dd></div>
+            </dl>
+          </div>
+          <div class="body">
+            <h3>ACS MAS</h3>
+            <p class="problem pt">As fichas de atendimento das unidades de saúde levavam até 3 meses para chegar ao Ministério da Saúde.</p>
+            <p class="problem en">Patient records from health units took up to 3 months to reach the Ministry of Health.</p>
+            <p class="pt">Fui o primeiro desenvolvedor da startup: fiz a arquitetura e o sistema inteiro, da modelagem do banco à distribuição para vários clientes. Depois coordenei a equipe de desenvolvimento, QA, implantação e suporte, e levei o produto para mobile.</p>
+            <p class="en">I was the startup's first developer: I designed and built the whole system, from database modeling to multi-client rollout. Later I coordinated the development, QA, deployment and support team and took the product to mobile.</p>
+            <ul class="pt">
+              <li>Mais de <strong>1 milhão de cadastros</strong> na rede de atenção básica de Salvador.</li>
+              <li>Integração própria com o <strong>e-SUS</strong> do Ministério da Saúde.</li>
+              <li>A startup chegou a mais de 40 municípios e duas capitais.</li>
+            </ul>
+            <ul class="en">
+              <li>Over <strong>1 million registrations</strong> in Salvador's primary-care network.</li>
+              <li>In-house integration with the Ministry of Health's <strong>e-SUS</strong>.</li>
+              <li>The startup grew to over 40 municipalities and two state capitals.</li>
+            </ul>
+            <p class="result pt">As fichas passaram a chegar ao Ministério da Saúde em no máximo 48 horas.</p>
+            <p class="result en">Records reached the Ministry of Health within 48 hours at most.</p>
+            <div class="stack"><span>PHP</span><span>JavaScript</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>React</span><span>React Native</span><span>SQL Server</span><span>AWS EC2</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- IA -->
+    <section id="ia">
+      <div class="sec-head">
+        <p class="label"><span class="pt">IA no desenvolvimento</span><span class="en">AI in development</span></p>
+        <h2><span class="pt">Como trabalho com agentes de IA</span><span class="en">How I work with AI agents</span></h2>
+        <p class="pt">Minha primeira experiência com IA/ML foi em 2023, coordenando o <a href="#acea">ACEA</a>, projeto de visão computacional com redes neurais convolucionais (CNN) que encontram criadouros do mosquito da dengue em imagens de drone. Os LLMs vieram depois: desde 2025 uso em todos os projetos.</p>
+        <p class="en">My first AI/ML work was in 2023, coordinating <a href="#acea">ACEA</a>, a computer-vision project with convolutional neural networks (CNN) that find dengue mosquito breeding sites in drone imagery. LLMs came later: since 2025 I have used them on every project.</p>
+        <p class="pt">Uso Claude Code, Codex e Cursor com um fluxo fixo: cada etapa é um subagente com papel definido, e nada vai para produção sem teste e revisão.</p>
+        <p class="en">I use Claude Code, Codex and Cursor in a fixed flow: each stage is a subagent with a defined role, and nothing ships without tests and review.</p>
+      </div>
+      <div class="flow" role="list">
+        <div class="step" role="listitem"><span class="n">1</span><b><span class="pt">Arquitetura</span><span class="en">Architecture</span></b><span class="pt">Plano e ADR antes do código</span><span class="en">Plan and ADR before code</span></div>
+        <div class="step" role="listitem"><span class="n">2</span><b><span class="pt">Desenvolvimento</span><span class="en">Development</span></b><span class="pt">Implementação guiada por testes (TDD)</span><span class="en">Test-driven implementation</span></div>
+        <div class="step" role="listitem"><span class="n">3</span><b>QA</b><span class="pt">Testes de fluxo e regressão</span><span class="en">Flow and regression tests</span></div>
+        <div class="step" role="listitem"><span class="n">4</span><b>Code review</b><span class="pt">Padrões, legibilidade e riscos</span><span class="en">Standards, readability, risks</span></div>
+        <div class="step" role="listitem"><span class="n">5</span><b><span class="pt">Segurança</span><span class="en">Security</span></b><span class="pt">Auditoria antes do merge</span><span class="en">Audit before merge</span></div>
+      </div>
+      <div class="practices">
+        <div><h3><span class="pt">Skills próprias</span><span class="en">Custom skills</span></h3><p class="pt">Instruções reutilizáveis para tarefas que se repetem, como criar módulos e revisar commits.</p><p class="en">Reusable instructions for recurring tasks, such as scaffolding modules and reviewing commits.</p></div>
+        <div><h3><span class="pt">Servidor MCP</span><span class="en">MCP server</span></h3><p class="pt">Dá aos agentes acesso controlado a bancos PostgreSQL, sem expor credenciais nem permitir escrita.</p><p class="en">Gives agents controlled access to PostgreSQL databases, without exposing credentials or allowing writes.</p></div>
+        <div><h3><span class="pt">Rastro claro</span><span class="en">Clear trail</span></h3><p class="pt">ADRs, Conventional Commits e documentação pensada para pessoas e para IA lerem.</p><p class="en">ADRs, Conventional Commits and documentation written for both people and AI to read.</p></div>
+      </div>
+    </section>
+
+    <!-- CARREIRA -->
+    <section id="carreira">
+      <div class="sec-head">
+        <p class="label"><span class="pt">Carreira</span><span class="en">Career</span></p>
+        <h2><span class="pt">Liderança com a mão no código</span><span class="en">Leading while still coding</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="job"><div class="when">09/2020 – <span class="pt">hoje</span><span class="en">now</span></div><div><h3><span class="pt">Engenheiro de Software independente</span><span class="en">Independent Software Engineer</span> <small><span class="pt">Produto próprio e projetos para clientes</span><span class="en">Own product and client projects</span></small></h3><p class="pt">Produto próprio: <a href="#mex-analytics">MexA – MEx Analytics</a>. Para a DataSys Consultoria, líder técnico e coordenador do <a href="#gpp">GPP</a> de 11/2022 a 2025, com equipe de cerca de 6 pessoas, além de ACEA, SIS e Logsis. Também atendi outros clientes públicos e privados. Também reduzi e estabilizei o custo de AWS de um cliente em crescimento.</p><p class="en">Own product: <a href="#mex-analytics">MexA – MEx Analytics</a>. For DataSys Consultoria, tech lead and coordinator of <a href="#gpp">GPP</a> from 11/2022 to 2025, with a team of about 6, plus ACEA, SIS and Logsis. I also served other public and private clients. I also cut and stabilized AWS costs for a fast-growing client.</p></div></div>
+        <div class="job"><div class="when">04/2020 – 12/2023</div><div><h3>MK Solutions <small><span class="pt">Engenheiro de Software Líder (antes, Full Stack)</span><span class="en">Lead Software Engineer (previously Full Stack)</span></small></h3><p class="pt">Líder técnico do ERP para provedores de internet. <a href="#mk-erp">Ver o projeto</a>.</p><p class="en">Tech lead of the ERP for internet providers. <a href="#mk-erp">See the project</a>.</p></div></div>
+        <div class="job"><div class="when">03/2015 – 03/2019</div><div><h3>Horizon – <span class="pt">Inovação e Tecnologia</span><span class="en">Innovation and Technology</span> <small><span class="pt">Coordenador de Projetos e Líder Técnico (antes, Desenvolvedor Full Stack)</span><span class="en">Project Coordinator and Tech Lead (previously Full Stack Developer)</span></small></h3><p class="pt">Sistema de atenção básica do SUS de Salvador. <a href="#sus-salvador">Ver o projeto</a>.</p><p class="en">Primary-care system for Salvador&#39;s public health network. <a href="#sus-salvador">See the project</a>.</p></div></div>
+        <div class="job"><div class="when">02/2012 – 03/2015</div><div><h3>Reviver <small><span class="pt">Desenvolvedor Full Stack</span><span class="en">Full Stack Developer</span></small></h3><p class="pt">ERP de uma operação com mais de 3 mil funcionários. Migrei Clipper para low-code e Firebird para PostgreSQL mantendo a integridade dos dados, e converti um sistema financeiro para Java.</p><p class="en">ERP for an operation with more than 3,000 employees. Migrated Clipper to low-code and Firebird to PostgreSQL while preserving data integrity, and converted a financial system to Java.</p></div></div>
+        <div class="job"><div class="when">2010 – 2012</div><div><h3>Softwell Solutions <small><span class="pt">Desenvolvedor Full Stack</span><span class="en">Full Stack Developer</span></small></h3><p class="pt">Documentação oficial da IDE Maker, QA e produtos low-code.</p><p class="en">Official documentation of the Maker IDE, QA and low-code products.</p></div></div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="clientes">
+      <div class="sec-head">
+        <p class="label"><span class="pt">Empresas</span><span class="en">Companies</span></p>
+        <h2><span class="pt">Empresas em que trabalhei ou para as quais prestei serviço</span><span class="en">Companies I have worked for or with</span></h2>
+      </div>
+      <div class="clients">
+        <div class="client"><b>DataSys Consultoria</b><p class="pt">Desenvolvi e gerenciei os projetos de software da empresa: GPP, ACEA, SIS e Logsis.</p><p class="en">I built and managed the company's software projects: GPP, ACEA, SIS and Logsis.</p></div>
+        <div class="client"><b>SEFAZ Salvador</b><p class="pt">Sistemas para a Secretaria da Fazenda: COSIP, homologado após conferência de 2 milhões de registros, as APIs do SGAD e o GPS, de gestão de projetos.</p><p class="en">Systems for the municipal tax office: COSIP, signed off after a 2-million-record check, the SGAD APIs and GPS, for project management.</p></div>
+        <div class="client"><b>MK Solutions</b><p class="pt">Líder técnico do MK ERP; releases passaram de uma a cada 2 meses para uma por semana.</p><p class="en">Tech lead of MK ERP; releases went from one every 2 months to one a week.</p></div>
+        <div class="client"><b>Horizon</b><p class="pt">Arquitetura, desenvolvimento e nuvem do ACS MAS, da fase de startup até atender Salvador.</p><p class="en">Architecture, development and cloud for ACS MAS, from startup stage to serving Salvador.</p></div>
+        <div class="client"><b>i4Sea</b><p class="pt">Código legado numa fase crítica; segundo o CPO, um projeto estimado em 9 meses saiu em 3.</p><p class="en">Legacy code at a critical stage; according to their CPO, a 9-month project shipped in 3.</p></div>
+        <div class="client"><b>UESC</b><p class="pt">Projeto social com a Dra. Viviane para acompanhar pacientes e apoiar a pesquisa sobre a covid-19.</p><p class="en">A social project with Dr. Viviane to follow up patients and support COVID-19 research.</p></div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack">
+      <div class="sec-head">
+        <p class="label">Stack</p>
+        <h2><span class="pt">Tecnologias e anos de uso</span><span class="en">Technologies and years of use</span></h2>
+      </div>
+      <div class="skills">
+        <div class="skill">PostgreSQL <em>18</em></div>
+        <div class="skill">Java · Spring Boot <em>10</em></div>
+        <div class="skill">JavaScript · React <em>10+</em></div>
+        <div class="skill">MySQL <em>10</em></div>
+        <div class="skill">SQL Server <em>10</em></div>
+        <div class="skill">Node.js · TypeScript <em>8</em></div>
+        <div class="skill">PHP · Laravel <em>8</em></div>
+        <div class="skill">AWS (EC2, Lambda) <em>6</em></div>
+        <div class="skill">React Native <em>4</em></div>
+        <div class="skill">Python <em>4</em></div>
+        <div class="skill">Next.js <em>3</em></div>
+        <div class="skill">.NET 8 · C# · Angular · Oracle <em>2</em></div>
+        <div class="skill">MongoDB <em>2</em></div>
+        <div class="skill">FastAPI · LangChain · NestJS · Vue 3 <em>1–2</em></div>
+        <div class="skill"><span class="pt">IA/ML (CNN)</span><span class="en">AI/ML (CNN)</span> <em><span class="pt">desde 2023</span><span class="en">since 2023</span></em></div>
+        <div class="skill">LLMs <em><span class="pt">desde 2025</span><span class="en">since 2025</span></em></div>
+      </div>
+      <p class="also pt">Idiomas: português nativo, inglês intermediário (B2). Formação: pós-graduação em Engenharia de Software com ênfase em Gestão (UNIFACS) e Análise e Desenvolvimento de Sistemas (Estácio). Cursos: Planejamento e Gestão de Projetos e preparatório Scrum Master PSM I (2025).</p>
+      <p class="also en">Languages: Portuguese (native), English (intermediate, B2). Education: postgraduate degree in Software Engineering with a focus on Management (UNIFACS) and a degree in Systems Analysis and Development (Estácio). Courses: Project Planning and Management, and Scrum Master PSM I preparation (2025).</p>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato" style="padding-block:var(--s7)">
+      <div>
+        <h2><span class="pt">Vamos conversar</span><span class="en">Let's talk</span></h2>
+        <p class="pt">Para vagas, o currículo completo está nos links ao lado.</p>
+        <p class="en">For roles, my full résumé is in the links alongside.</p>
+      </div>
+      <div class="lines">
+        <div class="line"><span class="k">E-mail</span><span class="v" id="email">ti.ecouto@gmail.com</span><button class="copy" type="button" id="copy-email" data-copy="email"><span class="pt">copiar</span><span class="en">copy</span></button></div>
+        <div class="line"><span class="k">WhatsApp</span><span class="v" id="phone">+55 71 99248-7626</span><button class="copy" type="button" id="copy-phone" data-copy="phone"><span class="pt">copiar</span><span class="en">copy</span></button></div>
+        <div class="line"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/eduardo-couto-45baa8a6" target="_blank" rel="noopener">in/eduardo-couto-45baa8a6</a></div>
+        <div class="line"><span class="k"><span class="pt">Currículo</span><span class="en">Résumé</span></span><a href="cv/CV_Eduardo_Couto.pdf" target="_blank" rel="noopener">PT</a> · <a href="cv/CV_Eduardo_Couto_EN.pdf" target="_blank" rel="noopener">EN</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Eduardo Couto</span>
+    <span class="pt">Juiz de Fora – MG, Brasil</span><span class="en">Juiz de Fora, Brazil</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l==='en' ? 'en' : 'pt-BR');
+    document.getElementById('btn-pt').setAttribute('aria-pressed', String(l!=='en'));
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(l==='en'));
+    try{ localStorage.setItem('ec-lang', l); }catch(e){}
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem('ec-lang'); }catch(e){}
+  if(!saved){ saved=(navigator.language||'pt').toLowerCase().indexOf('pt')===0 ? 'pt' : 'en'; }
+  setLang(saved);
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); });
+  });
+  document.getElementById('btn-theme').addEventListener('click', function(){
+    var t=root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try{ localStorage.setItem('ec-theme', t); }catch(e){}
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      var text=el.textContent.trim();
+      var done=function(){ var o=b.innerHTML; b.textContent = root.getAttribute('data-lang')==='en' ? 'copied' : 'copiado'; setTimeout(function(){ b.innerHTML=o; }, 1600); };
+      var fallback=function(){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
